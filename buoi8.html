@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Anh giao tiếp – Buổi 8: Mua sắm, trả giá &amp; đổi trả hàng</title>
+<style>
+/* Biến màu cho chế độ sáng (Light mode) và hỗ trợ vùng an toàn trên điện thoại */
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6679;--ac:#2557d6;--ac2:#e8eefc;--w:#c2417b;--w2:#fbe9f2;--m:#1f7a5a;--m2:#e4f5ee;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Tự động thích ứng chế độ tối (Dark mode) theo hệ thống */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef1f8;--mu:#a3adc2;--ac:#7ea2ff;--ac2:#222c4a;--w:#f08ab9;--w2:#3a2231;--m:#5fd4a6;--m2:#1d3a30;--bd:#2d3550}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#eef1f8;--mu:#a3adc2;--ac:#7ea2ff;--ac2:#222c4a;--w:#f08ab9;--w2:#3a2231;--m:#5fd4a6;--m2:#1d3a30;--bd:#2d3550}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+/* Thanh tiêu đề phía trên */
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-size:13px;color:var(--mu);gap:8px}
+.chip{background:var(--ac2);color:var(--ac);padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+/* Vùng nội dung chính */
+main{flex:1;overflow-y:auto;padding:0 18px 12px}
+.slide{display:none;max-width:980px;margin:0 auto}.slide.on{display:block}
+h1{font-size:34px;margin:8px 0}h2{font-size:26px;margin:4px 0 10px}h3{font-size:17px;margin:0 0 6px;color:var(--ac)}
+p{margin:6px 0}.mu{color:var(--mu)}
+/* Lưới thẻ nội dung linh hoạt */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card ul{margin:4px 0;padding-left:18px}.card li{margin:4px 0}
+.en{font-weight:600}.vi{color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--ac2);color:var(--ac)}
+/* Dòng hội thoại phân biệt giọng Nữ (W) & Nam (M) */
+.line{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:8px 10px;margin:6px 0;border:1px solid var(--bd);cursor:pointer}
+.line.W{background:var(--w2);border-left:5px solid var(--w)}.line.M{background:var(--m2);border-left:5px solid var(--m)}
+.line.pl{outline:2px solid var(--ac)}
+.who{min-width:62px;font-size:12px;font-weight:700}.W .who{color:var(--w)}.M .who{color:var(--m)}
+.line .vi{display:none}.showvi .line .vi{display:block}
+/* Thanh nút bấm và trạng thái nút lặp lại */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+button{font:inherit;font-size:14px;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ac)}
+button.lp.on{background:var(--m);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mu);font-size:13px}
+.act{border-left:4px solid var(--ac);padding:6px 12px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0}
+.act b{color:var(--ac)}
+/* Thanh điều hướng chuyển slide phía dưới */
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:var(--card)}
+.note{font-size:13px;color:var(--mu)}
+select{font:inherit;font-size:13px;max-width:210px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+/* Bài tập tương tác */
+.q{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);min-width:150px}
+.ok{color:var(--m)}.bad{color:#d33}.sc{color:var(--ac)}.ex{margin-top:6px}
+.ov{border:2px solid var(--ac);border-radius:999px;padding:0 8px;white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- Thanh tiêu đề buổi học -->
+<div class="top">
+  <span id="ttl">Buổi 8 · Mua sắm, trả giá &amp; đổi trả hàng</span>
+  <span class="chip" id="tm"></span>
+</div>
+<div class="note" style="padding:0 18px">Nghe trên điện thoại: mở link bằng Chrome hoặc Safari, tắt chế độ im lặng, tăng âm lượng. Không mở trong Zalo hoặc trình duyệt trong app.</div>
+
+<!-- Bộ chọn giọng đọc Nữ / Nam -->
+<details class="note" style="padding:0 18px">
+  <summary>Giọng nghe lạ? Bấm để đổi giọng</summary>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+    <select class="vp" data-g="W"></select>
+    <select class="vp" data-g="M"></select>
+    <button class="g" data-tv>Thử giọng</button>
+  </div>
+</details>
+<div id="warn" class="note" style="display:none;padding:6px 18px;color:#d33"></div>
+
+<!-- Khu vực chứa 17 slide (Mở trang vào thẳng Slide 1: Hội thoại 1) -->
+<main id="m">
+
+<!-- Slide 1: Hội thoại 1 (15 câu) -->
+<section class="slide" data-t="Hội thoại 1">
+  <span class="tag">Hội thoại 1</span>
+  <h2>Mua áo khoác, thử đồ &amp; trả giá (15 câu)</h2>
+  <p class="mu">Tình huống: khách xem áo khoác, hỏi size, thử đồ, nhận xét độ vừa vặn và thương lượng giá. Nữ = khách mua, Nam = nhân viên bán hàng.</p>
+  <div class="bar spd">
+    <button data-play="d1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="d1"></div>
+  <p class="note">Bấm vào từng câu để nghe lại. Có thể bật tự lặp lại và đổi tốc độ ở thanh điều khiển phía trên.</p>
+</section>
+
+<!-- Slide 2: Bóc tách Hội thoại 1 -->
+<section class="slide" data-t="Bóc tách hội thoại 1">
+  <h2>Bóc tách từ Hội thoại 1</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mẫu câu mua sắm &amp; trả giá</h3>
+      <table>
+        <tr><td class="en">I’m just looking around for now.</td><td class="vi">Hiện tại tôi chỉ xem thử thôi</td></tr>
+        <tr><td class="en">Do you have this in a medium?</td><td class="vi">Mẫu này có size M không?</td></tr>
+        <tr><td class="en">Where can I try it on?</td><td class="vi">Tôi thử đồ ở đâu?</td></tr>
+        <tr><td class="en">The first one is a bit tight.</td><td class="vi">Cái đầu hơi chật</td></tr>
+        <tr><td class="en">This one fits me much better.</td><td class="vi">Cái này vừa với tôi hơn nhiều</td></tr>
+        <tr><td class="en">What’s your best price on this?</td><td class="vi">Giá tốt nhất cho món này là bao nhiêu?</td></tr>
+        <tr><td class="en">It’s a bit over my budget.</td><td class="vi">Hơi vượt ngân sách của tôi</td></tr>
+        <tr><td class="en">I’ll think about it and pay by card.</td><td class="vi">Tôi cân nhắc thêm và trả bằng thẻ</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Cụm từ &amp; thành ngữ</h3>
+      <table>
+        <tr><td class="en">just looking</td><td class="vi">chỉ xem thử</td></tr>
+        <tr><td class="en">try it on</td><td class="vi">thử đồ</td></tr>
+        <tr><td class="en">out of stock</td><td class="vi">hết hàng</td></tr>
+        <tr><td class="en">on sale / discount</td><td class="vi">đang giảm giá / chiết khấu</td></tr>
+        <tr><td class="en"><span class="ov">a bargain / a steal</span></td><td class="vi">món hời / rẻ như cho</td></tr>
+        <tr><td class="en"><span class="ov">a rip-off</span></td><td class="vi">đắt cắt cổ, bị hớ</td></tr>
+        <tr><td class="en">over my budget</td><td class="vi">vượt ngân sách</td></tr>
+        <tr><td class="en">cash or card?</td><td class="vi">tiền mặt hay thẻ?</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3: Ngữ pháp 1 -->
+<section class="slide" data-t="Ngữ pháp 1">
+  <span class="tag">Ngữ pháp 1</span>
+  <h2>So sánh hơn &amp; so sánh nhất</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">This one is warmer than the thin jacket.</p>
+      <p class="en">It fits me much better.</p>
+      <p class="en">That’s the best price we can offer.</p>
+    </div>
+    <div class="card">
+      <h3>Quy tắc</h3>
+      <table>
+        <tr><td>Tính từ ngắn</td><td class="en">warm → warmer → warmest</td></tr>
+        <tr><td>Tính từ dài</td><td class="en">expensive → more / most expensive</td></tr>
+        <tr><td>Bất quy tắc</td><td class="en">good → better → best</td></tr>
+        <tr><td>Nhấn mạnh</td><td class="en">much / a lot + so sánh hơn</td></tr>
+      </table>
+      <p class="vi">So sánh bằng: <i>as + adj/adv + as</i> (hoặc <i>not as… as</i>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: Ngữ pháp 2 -->
+<section class="slide" data-t="Ngữ pháp 2">
+  <span class="tag">Ngữ pháp 2</span>
+  <h2>too / enough / not … enough</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">The first jacket is too tight.</p>
+      <p class="en">The large isn’t warm enough for winter.</p>
+      <p class="en">The medium is big enough to wear a sweater.</p>
+    </div>
+    <div class="card">
+      <h3>Vị trí</h3>
+      <p><b>too + adj/adv</b> (quá mức, mang sắc thái tiêu cực): <i>too tight</i>.</p>
+      <p><b>adj/adv + enough</b> (đủ): <i>big enough</i>.</p>
+      <p><b>enough + danh từ</b>: <i>enough money / time</i>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: Ngữ pháp 3 -->
+<section class="slide" data-t="Ngữ pháp 3">
+  <span class="tag">Ngữ pháp 3</span>
+  <h2>so / such khi mô tả mua sắm</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">The original price is so high.</p>
+      <p class="en">It’s such a bargain with the discount!</p>
+    </div>
+    <div class="card">
+      <h3>Cấu trúc</h3>
+      <p><b>so + adj/adv</b>: <i>so expensive, so soft</i>.</p>
+      <p><b>such + (a/an) + adj + danh từ</b>: <i>such a good deal</i>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6: Phát âm & Nghe -->
+<section class="slide" data-t="Phát âm &amp; Nghe">
+  <span class="tag">Phát âm &amp; Nghe</span>
+  <h2>Âm /θ/ /ð/ /r/ /l/ &amp; nguyên âm dài/ngắn</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Âm /θ/ và /ð/</h3>
+      <ul>
+        <li><span class="en"><b>th</b>ink · <b>th</b>in · <b>th</b>ree · wor<b>th</b></span> (/θ/ – không rung dây thanh)</li>
+        <li><span class="en"><b>th</b>is · <b>th</b>at · <b>th</b>ey · wea<b>th</b>er</span> (/ð/ – rung dây thanh)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Âm /r/, /l/ &amp; dài/ngắn</h3>
+      <ul>
+        <li><span class="en"><b>r</b>eturn · <b>r</b>eceipt · p<b>r</b>ice · <b>l</b>ook · <b>l</b>arge · bi<b>ll</b></span></li>
+        <li><span class="en"><b>ship</b> /ʃɪp/ vs <b>sheep</b> /ʃiːp/ · <b>fit</b> /fɪt/ vs <b>feet</b> /fiːt/</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: Bài tập 1 -->
+<section class="slide" data-t="Bài tập 1">
+  <h2>Bài tập 1: So sánh, too/enough &amp; so/such</h2>
+  <p class="mu">Chọn đáp án đúng cho 10 câu.</p>
+  <div class="ex" id="ex1"></div>
+</section>
+
+<!-- Slide 8: Luyện nghe 1 -->
+<section class="slide" data-t="Luyện nghe 1">
+  <h2>Luyện nghe 1: Nghe &amp; điền từ (Hội thoại 1)</h2>
+  <p class="mu">Bấm ▶ nghe câu rồi gõ từ còn thiếu (10 câu). Có thể đổi tốc độ.</p>
+  <div class="bar spd"></div>
+  <div class="ex" id="ex2"></div>
+</section>
+
+<!-- Slide 9: Luyện nói 1 & Role-play -->
+<section class="slide" data-t="Luyện nói 1">
+  <h2>Luyện nói 1 &amp; Role-play: Mua sắm &amp; trả giá</h2>
+  <p class="mu">Nghe từng câu rồi nhắc theo. Sau đó đóng vai khách và nhân viên qua 3 vòng.</p>
+  <div class="bar spd">
+    <button data-play="sp1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="sp1"></div>
+  <div class="act"><b>Role-play 3 vòng</b> Vòng 1: thử đồ &amp; đổi size · Vòng 2: hỏi giá &amp; xin giảm giá · Vòng 3: hết size vừa và chọn phương án khác.</div>
+</section>
+
+<!-- Slide 10: Hội thoại 2 (15 câu) -->
+<section class="slide" data-t="Hội thoại 2">
+  <span class="tag">Hội thoại 2</span>
+  <h2>Đổi trả hàng &amp; khiếu nại lịch sự (15 câu)</h2>
+  <p class="mu">Tình huống: khách mang máy xay sinh tố bị lỗi đến quầy, đưa hóa đơn, hỏi đổi/hoàn tiền và gặp quản lý lịch sự. Nam = khách, Nữ = nhân viên/quản lý.</p>
+  <div class="bar spd">
+    <button data-play="d2">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="d2"></div>
+  <p class="note">Bấm vào từng câu để nghe lại. Có thể bật tự lặp lại và đổi tốc độ ở thanh điều khiển phía trên.</p>
+</section>
+
+<!-- Slide 11: Bóc tách Hội thoại 2 -->
+<section class="slide" data-t="Bóc tách hội thoại 2">
+  <h2>Bóc tách từ Hội thoại 2</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mẫu câu đổi trả &amp; làm mềm lời phàn nàn</h3>
+      <table>
+        <tr><td class="en">I’d like to return this faulty blender.</td><td class="vi">Tôi muốn trả máy xay bị lỗi này</td></tr>
+        <tr><td class="en">It stopped working two days after I bought it.</td><td class="vi">Nó ngừng chạy sau 2 ngày tôi mua</td></tr>
+        <tr><td class="en">I’m afraid it doesn’t match the description.</td><td class="vi">E rằng nó không đúng mô tả</td></tr>
+        <tr><td class="en">I was wondering if I could get a refund.</td><td class="vi">Không biết tôi có thể được hoàn tiền không</td></tr>
+        <tr><td class="en">Could I speak to a manager, please?</td><td class="vi">Tôi gặp quản lý được không?</td></tr>
+        <tr><td class="en">I’m not satisfied with the first option.</td><td class="vi">Tôi chưa hài lòng với phương án đầu</td></tr>
+        <tr><td class="en">What can you do for me in this case?</td><td class="vi">Trường hợp này bạn hỗ trợ tôi sao?</td></tr>
+        <tr><td class="en">I’ll take a full exchange instead.</td><td class="vi">Tôi chọn đổi sang máy mới hoàn toàn</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Từ vựng &amp; thành ngữ</h3>
+      <table>
+        <tr><td class="en">refund / exchange</td><td class="vi">hoàn tiền / đổi hàng</td></tr>
+        <tr><td class="en">faulty / defective</td><td class="vi">bị lỗi / hỏng hóc</td></tr>
+        <tr><td class="en">warranty / receipt</td><td class="vi">bảo hành / hóa đơn</td></tr>
+        <tr><td class="en">store credit</td><td class="vi">tín dụng cửa hàng (voucher/ghi có)</td></tr>
+        <tr><td class="en"><span class="ov">get to the bottom of it</span></td><td class="vi">tìm ra nguyên nhân gốc rễ</td></tr>
+        <tr><td class="en"><span class="ov">meet someone halfway</span></td><td class="vi">nhượng bộ, gặp nhau ở mức hợp lý</td></tr>
+        <tr><td class="en">compensation</td><td class="vi">khoản bồi thường</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: Ngữ pháp 3 (Tiếp) -->
+<section class="slide" data-t="Ngữ pháp 3 (Tiếp)">
+  <span class="tag">Ngữ pháp 3 (Tiếp)</span>
+  <h2>Present perfect vs Past simple &amp; Softeners</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>So sánh thì</h3>
+      <ul>
+        <li><span class="en">I <b>bought</b> it on Monday.</span> (mốc quá khứ rõ)</li>
+        <li><span class="en">It <b>hasn’t worked</b> since Tuesday.</span> (tình trạng kéo dài)</li>
+        <li><span class="en">Have you <b>checked</b> the warranty?</span> (kết quả/trải nghiệm)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Làm mềm lời khiếu nại</h3>
+      <ul>
+        <li><span class="en"><b>I’m afraid…</b> / <b>I was wondering if…</b></span></li>
+        <li><span class="en"><b>It seems there’s a mix-up with…</b></span></li>
+        <li><span class="en"><b>I’d appreciate it if you could…</b></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 13: Bài tập 2 -->
+<section class="slide" data-t="Bài tập 2">
+  <h2>Bài tập 2: Từ vựng đổi trả &amp; thì</h2>
+  <p class="mu">Chọn đáp án đúng cho 10 câu.</p>
+  <div class="ex" id="ex3"></div>
+</section>
+
+<!-- Slide 14: Luyện nghe 2 -->
+<section class="slide" data-t="Luyện nghe 2">
+  <h2>Luyện nghe 2: Nghe &amp; điền từ (Hội thoại 2)</h2>
+  <p class="mu">Bấm ▶ nghe câu rồi gõ từ còn thiếu (10 câu).</p>
+  <div class="bar spd"></div>
+  <div class="ex" id="ex4"></div>
+</section>
+
+<!-- Slide 15: Tự nói & Chốt buổi -->
+<section class="slide" data-t="Tự nói &amp; Chốt buổi">
+  <span class="tag">Tự nói &amp; Chốt buổi</span>
+  <h2>Độc thoại 1–2 phút &amp; Wrap-up</h2>
+  <p class="mu">Nghe đoạn mẫu rồi tự nói 1–2 phút: món mua gần đây, lý do/giá cả, và 1 trải nghiệm mua sắm/đổi trả.</p>
+  <div class="bar spd">
+    <button data-play="mono1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="mono1"></div>
+  <div class="act"><b>Wrap-up (5 phút)</b> Mỗi người nói 1 câu: <i>“Hôm nay mình sẽ dùng cụm … khi …”</i> và giáo viên chốt 3 lỗi chung trong buổi.</div>
+</section>
+
+<!-- Slide 16: Bài tập tổng hợp cuối buổi -->
+<section class="slide" data-t="Bài tập tổng hợp">
+  <h2>Bài tập tổng hợp cuối buổi</h2>
+  <p class="mu">14 câu ôn lại so sánh, too/enough, so/such, từ vựng và cách nói lịch sự.</p>
+  <div class="ex" id="ex5"></div>
+</section>
+
+<!-- Slide 17: Thảo luận thêm (chuyển từ Warm-up xuống cuối) -->
+<section class="slide" data-t="Thảo luận thêm">
+  <span class="tag">Mở rộng / Thảo luận</span>
+  <h2>Thảo luận thêm: Mua sắm &amp; trải nghiệm cửa hàng</h2>
+  <p class="mu">Hỏi nhanh theo cặp hoặc ôn tổng kết cuối buổi (8–10 phút).</p>
+  <div class="grid">
+    <div class="card">
+      <h3>4 câu hỏi thảo luận</h3>
+      <ul>
+        <li><span class="en">Do you prefer shopping in-store or online? Why?</span><div class="vi">Bạn thích mua tại cửa hàng hay online hơn? Vì sao?</div></li>
+        <li><span class="en">Have you ever bought something that didn’t fit?</span><div class="vi">Bạn từng mua món đồ không vừa chưa?</div></li>
+        <li><span class="en">Do you usually bargain or ask for a discount?</span><div class="vi">Bạn có thường trả giá hoặc hỏi giảm giá không?</div></li>
+        <li><span class="en">What makes a return experience smooth?</span><div class="vi">Điều gì làm việc đổi trả diễn ra suôn sẻ?</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tóm tắt buổi 8</h3>
+      <ul>
+        <li><b>Hội thoại 1 (15 câu):</b> Mua áo khoác, thử đồ &amp; trả giá.</li>
+        <li><b>Hội thoại 2 (15 câu):</b> Đổi/trả máy xay hỏng lịch sự.</li>
+        <li><b>Ngữ pháp:</b> So sánh, too/enough, so/such, Present perfect vs Past simple &amp; Softeners.</li>
+        <li><b>Âm:</b> /θ/ /ð/ /r/ /l/ &amp; nguyên âm dài/ngắn.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Thanh điều hướng chuyển slide -->
+<nav>
+  <button class="g" id="pv">← Trước</button>
+  <span class="note" id="pg"></span>
+  <button id="nx">Sau →</button>
+</nav>
+
+<script>
+// Dữ liệu hội thoại, luyện nói và độc thoại mẫu
+var D={
+  d1:[
+    ["W","Good afternoon. I’m just looking around for now, thanks.","Chào buổi chiều. Hiện tại tôi chỉ xem thử thôi, cảm ơn anh."],
+    ["M","No problem at all. Let me know if you need any help.","Không sao cả. Cần hỗ trợ gì chị cứ báo em nhé."],
+    ["W","Do you have this wool jacket in a medium?","Mẫu áo khoác len này có size M không ạ?"],
+    ["M","Let me check. I’m afraid the medium is out of stock right now.","Để em kiểm tra. Tiếc là size M hiện đang hết hàng ạ."],
+    ["W","Oh, that’s a pity. Is the small much smaller?","Ồ tiếc nhỉ. Size S có nhỏ hơn nhiều không?"],
+    ["M","It’s a bit narrower in the shoulders, while the large is roomier.","Nó hơi ôm ngang vai hơn, còn size L thì rộng rãi hơn ạ."],
+    ["W","Where can I try them on?","Tôi có thể thử chúng ở đâu?"],
+    ["M","The fitting rooms are right over there, next to the escalator.","Phòng thử đồ ngay đằng kia ạ, cạnh thang cuốn."],
+    ["W","The small is way too tight across the chest.","Size S chật quá ngang ngực rồi."],
+    ["M","How about the large? It looks quite comfortable on you.","Thế còn size L thì sao ạ? Em thấy chị mặc khá thoải mái đấy."],
+    ["W","It’s big enough to wear a sweater under, which is nice.","Nó đủ rộng để mặc thêm áo len bên trong, cũng ổn đấy."],
+    ["M","And this one is actually on sale with a twenty percent discount.","Và mẫu này đang giảm giá hai mươi phần trăm đấy ạ."],
+    ["W","Still a bit over my budget. What’s your best price on it?","Vẫn hơi vượt ngân sách của tôi. Anh bớt giá tốt nhất cho món này được bao nhiêu?"],
+    ["M","Since it’s the last piece on the rack, I can take ten percent more off.","Vì đây là chiếc cuối cùng trên kệ, em bớt thêm mười phần trăm cho chị ạ."],
+    ["W","That’s such a good deal! I’ll pay by card.","Món hời thật đấy! Tôi sẽ thanh toán bằng thẻ."]
+  ],
+  d2:[
+    ["M","Good morning. I’d like to return this blender because it stopped working.","Chào chị. Tôi muốn trả máy xay này vì nó ngừng chạy rồi."],
+    ["W","I’m sorry to hear that. Do you have the receipt with you?","Rất tiếc khi nghe vậy. Anh có mang hóa đơn theo không ạ?"],
+    ["M","Yes, here’s the receipt and the warranty card.","Có, hóa đơn và phiếu bảo hành của tôi đây."],
+    ["W","Thank you. When did you buy it?","Cảm ơn anh. Anh mua nó khi nào ạ?"],
+    ["M","I bought it three days ago, and it hasn’t worked since yesterday.","Tôi mua cách đây ba ngày, và nó không chạy từ hôm qua."],
+    ["W","Let me test it at the counter. Oh, the motor isn’t turning on.","Để em kiểm tra ở quầy. Ồ, mô-tơ không quay thật ạ."],
+    ["M","I’m afraid it’s faulty, and it also doesn’t match the description.","E rằng nó bị lỗi, và cũng không đúng như mô tả nữa."],
+    ["W","I’m so sorry for the trouble. We can offer an exchange or store credit.","Em rất xin lỗi vì sự bất tiện này. Bên em có thể đổi mới hoặc cấp tín dụng cửa hàng ạ."],
+    ["M","I was wondering if I could get a full refund instead.","Không biết tôi có thể được hoàn tiền toàn bộ không?"],
+    ["W","For refunds over a certain amount, I need to check with my supervisor.","Với khoản hoàn tiền trên mức quy định, em cần hỏi ý kiến quản lý ạ."],
+    ["M","Could I speak to a manager, please? I’m not satisfied with a partial voucher.","Tôi gặp quản lý được không? Tôi chưa hài lòng với phiếu đổi một phần."],
+    ["W","Of course. Please hold on for two minutes while I call her.","Dạ được ạ. Anh chờ giúp em hai phút để em gọi chị ấy."],
+    ["W","Hi, this is the store manager. How can I help you today?","Xin chào, tôi là quản lý cửa hàng. Hôm nay tôi hỗ trợ gì được cho anh?"],
+    ["M","Thanks for coming. What can you do for me in this case?","Cảm ơn chị đã ra. Trường hợp này chị giải quyết giúp tôi thế nào?"],
+    ["W","Let’s meet halfway: I’ll process a full refund right now and note the defect.","Mình cùng thống nhất mức hợp lý nhé: tôi hoàn tiền đầy đủ ngay và ghi nhận lỗi này."]
+  ],
+  sp1:[
+    ["W","Do you have this jacket in a medium?","Mẫu áo khoác này có size M không?"],
+    ["M","I’m afraid it’s out of stock, but we have a large.","Tiếc là hết hàng, nhưng bên mình có size L."],
+    ["W","This one is too tight, while that one fits much better.","Cái này quá chật, còn cái kia vừa hơn nhiều."],
+    ["M","It’s on sale today, so it’s a real bargain.","Hôm nay đang giảm giá nên là món hời thật đấy."],
+    ["W","What’s your best price? It’s a bit over my budget.","Giá tốt nhất là bao nhiêu? Hơi vượt ngân sách của tôi."]
+  ],
+  mono1:[
+    ["W","Last month I bought a winter coat that was on sale for thirty percent off.","Tháng trước tôi mua một chiếc áo khoác mùa đông đang giảm ba mươi phần trăm."],
+    ["W","The first size I tried was too small, so I picked a size that was comfortable enough for layering.","Size đầu tôi thử quá nhỏ nên tôi chọn size đủ rộng để mặc thêm lớp áo."],
+    ["W","Once I had a faulty item, so I brought the receipt and asked politely for a refund.","Có lần tôi gặp món đồ bị lỗi nên tôi mang hóa đơn và hỏi hoàn tiền lịch sự."],
+    ["W","Staying calm and clear always helps me solve shopping issues smoothly.","Giữ bình tĩnh và rõ ràng luôn giúp tôi xử lý chuyện mua sắm trôi chảy."]
+  ]
+};
+
+// Dữ liệu bài tập tương tác [câu hỏi, mảng đáp án đúng, mảng lựa chọn (null nếu gõ tay), câu TTS]
+var EX={
+  ex1:[
+    ["This coat is ___ than the other one.",["warmer"],["warmer","more warm","warmest"]],
+    ["The shoes are ___ tight; I can’t walk in them.",["too"],["too","such","many"]],
+    ["Is the room big ___ for six people?",["enough"],["enough","too","so"]],
+    ["It was ___ a bargain that I bought two.",["such"],["such","so","too"]],
+    ["This bag is not as ___ as the leather one.",["expensive"],["expensive","more expensive","most expensive"]],
+    ["I have ___ cash left, so I’ll pay by card.",["a little"],["a little","a few","many"]],
+    ["The jacket looks ___ better on you now.",["much"],["much","many","such"]],
+    ["The price is ___ high for my budget.",["too"],["too","enough","such"]],
+    ["She speaks English ___ well to negotiate.",["very"],["very","such","too"]],
+    ["That was ___ a rip-off; we paid double!",["such"],["such","so","too"]]
+  ],
+  ex2:[
+    ["I’m just ___ around for now, thanks.",["looking"],null,"I’m just looking around for now, thanks."],
+    ["I’m afraid the medium is ___ of stock.",["out"],null,"I’m afraid the medium is out of stock right now."],
+    ["The fitting rooms are next to the ___.",["escalator"],null,"The fitting rooms are right over there, next to the escalator."],
+    ["The small is way too ___ across the chest.",["tight"],null,"The small is way too tight across the chest."],
+    ["It’s big enough to wear a ___ under.",["sweater"],null,"It’s big enough to wear a sweater under, which is nice."],
+    ["This one is on sale with a twenty percent ___.",["discount"],null,"And this one is actually on sale with a twenty percent discount."],
+    ["It’s a bit over my ___.",["budget"],null,"Still a bit over my budget."],
+    ["I can take ten percent more ___.",["off"],null,"Since it’s the last piece on the rack, I can take ten percent more off."],
+    ["That’s such a good ___!",["deal"],null,"That’s such a good deal!"],
+    ["I’ll pay by ___.",["card"],null,"I’ll pay by card."]
+  ],
+  ex3:[
+    ["Please keep your ___ in case you need to return the item.",["receipt"],["receipt","warranty","discount"]],
+    ["A ___ product has a fault or flaw.",["faulty"],["faulty","bargain","roomy"]],
+    ["I ___ this blender three days ago.",["bought"],["bought","have bought","buy"]],
+    ["It hasn’t worked ___ yesterday.",["since"],["since","for","ago"]],
+    ["I was ___ if I could get an exchange.",["wondering"],["wondering","worrying","wanting"]],
+    ["Could I speak to a ___ about this issue?",["manager"],["manager","customer","guest"]],
+    ["___ is money you get back when you return something.",["A refund"],["A refund","A receipt","A budget"]],
+    ["We’re not ___ with the service today.",["satisfied"],["satisfied","satisfy","satisfying"]],
+    ["Let’s ___ halfway and split the cost.",["meet"],["meet","make","take"]],
+    ["He ___ the charger last week.",["lost"],["lost","has lost","lose"]]
+  ],
+  ex4:[
+    ["I’d like to return this ___ blender.",["faulty"],null,"I’d like to return this faulty blender because it stopped working."],
+    ["Do you have the ___ with you?",["receipt"],null,"Do you have the receipt with you?"],
+    ["Here’s the receipt and the ___ card.",["warranty"],null,"Yes, here’s the receipt and the warranty card."],
+    ["It hasn’t worked since ___.",["yesterday"],null,"I bought it three days ago, and it hasn’t worked since yesterday."],
+    ["The ___ isn’t turning on.",["motor"],null,"Oh, the motor isn’t turning on."],
+    ["It also doesn’t match the ___.",["description"],null,"I’m afraid it’s faulty, and it also doesn’t match the description."],
+    ["We can offer an exchange or store ___.",["credit"],null,"We can offer an exchange or store credit."],
+    ["I was wondering if I could get a full ___.",["refund"],null,"I was wondering if I could get a full refund instead."],
+    ["I’m not ___ with a partial voucher.",["satisfied"],null,"Could I speak to a manager, please? I’m not satisfied with a partial voucher."],
+    ["I’ll process a full refund right ___.",["now"],null,"Let’s meet halfway: I’ll process a full refund right now."]
+  ],
+  ex5:[
+    ["“What’s your best price?” → ___",["Can you give me a small discount?"],["Can you give me a small discount?","It’s on the second floor.","Yes, I am."]],
+    ["“I’m not satisfied with this.” → ___",["I’m sorry to hear that. Let me check how we can help."],["I’m sorry to hear that. Let me check how we can help.","It’s half past six.","At the station."]],
+    ["Đắt cắt cổ / bị hớ:",["a rip-off"],["a rip-off","a bargain","on sale"]],
+    ["Món hời:",["a bargain"],["a bargain","out of stock","faulty"]],
+    ["Hết hàng:",["out of stock"],["out of stock","on sale","by card"]],
+    ["Tiền mặt hay thẻ:",["cash or card"],["cash or card","refund or exchange","up or down"]],
+    ["Hoàn tiền:",["refund"],["refund","receipt","budget"]],
+    ["Đổi hàng:",["exchange"],["exchange","warranty","discount"]],
+    ["Bảo hành:",["warranty"],["warranty","receipt","offer"]],
+    ["Hóa đơn:",["receipt"],["receipt","refund","credit"]],
+    ["Trả bằng thẻ:",["pay by card"],["pay by card","go by train","take a note"]],
+    ["Thử đồ:",["try it on"],["try it on","put it through","hang it up"]],
+    ["I’m ___ looking, thanks.",["just"],["just","only","even"]],
+    ["Could I speak to a ___?",["manager"],["manager","passenger","client"]]
+  ]
+};
+
+// Quản lý slide, Web Speech API và chế độ tự lặp lại
+var S=[].slice.call(document.querySelectorAll(".slide"));
+var cur=0,stopF=false,loopF=false,loopTimer=null,TTS=window.speechSynthesis;
+
+// Dựng giao diện từng câu hội thoại
+Object.keys(D).forEach(function(k){
+  var el=document.getElementById(k);
+  if(!el)return;
+  var h="";
+  D[k].forEach(function(l,i){
+    h+='<div class="line '+l[0]+'" data-k="'+k+'" data-i="'+i+'"><span class="who">'+(l[0]=="W"?"🔊 Nữ":"🔊 Nam")+'</span><div><div class="en">'+l[1]+'</div><div class="vi">'+l[2]+'</div></div></div>';
+  });
+  el.innerHTML=h;
+});
+
+function clean(t){return t.replace(/\u2019/g,"'");}
+
+// Cấu hình chọn giọng Nữ (W) / Nam (M)
+var VW=null,VM=null,RATE=.95;
+function vlist(){return TTS?TTS.getVoices().filter(function(x){return/^en/i.test(x.lang)}):[];}
+var FEM=/aria|jenny|\bava\b|samantha|zira|susan|karen|moira|victoria|tessa|libby|sonia|allison|serena|emma|michelle|nicole|joanna|salli|kendra|kimberly|heather|hazel|catherine|fiona|amy|female|sfg|tpc|tpf|iob|iog/i;
+var MAL=/guy|davis|david|mark|daniel|aaron|alex\b|george|ryan|james|thomas|tony|brian|christopher|eric|steffan|oliver|arthur|gordon|rishi|evan|matthew|liam|ronald|\bmale\b|iol|iom|tpd/i;
+var PRE=/^(Google US English|Google UK English Male)$/i;
+
+function gend(v){var n=v.name+" "+(v.voiceURI||"");return FEM.test(n)?"W":(MAL.test(n.replace(/female/ig,""))?"M":"");}
+function qv(v){
+  var n=v.name,s=0;
+  if(/premium|enhanced|natural|neural|online|siri/i.test(n))s+=6;
+  if(/google/i.test(n)||/network/.test(v.voiceURI||""))s+=2;
+  if(/en[-_]US/i.test(v.lang))s+=2;
+  if(/en[-_](GB|AU)/i.test(v.lang))s+=1;
+  if(/compact|novelty|eloquence|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph|agnes|princess|hysterical/i.test(n))s-=20;
+  return s;
+}
+function bst(a){return a.slice().sort(function(x,y){return qv(y)-qv(x)})[0];}
+function pick(g){
+  var L=vlist(),sv=g=="W"?VW:VM,p;
+  if(sv&&(p=L.filter(function(x){return(x.voiceURI||x.name)==sv})[0]))return p;
+  p=L.filter(function(x){return PRE.test(x.name)&&(g=="W"?/US/:/UK/).test(x.name)})[0];
+  if(p)return p;
+  p=bst(L.filter(function(x){return gend(x)==g}));
+  if(p)return p;
+  if(g=="W")return bst(L.filter(function(x){return!gend(x)}))||bst(L);
+  var w=pick("W");
+  return bst(L.filter(function(x){return gend(x)!="W"&&x!==w}))||bst(L.filter(function(x){return x!==w}))||null;
+}
+
+function wn(m){var e=document.getElementById("warn");if(e){e.textContent=m;e.style.display=m?"block":"none";}}
+
+// Hàm phát giọng đọc theo câu
+function say(g,t,cb){
+  if(!TTS){wn("Trình duyệt này không hỗ trợ đọc giọng. Hãy mở link bằng Chrome hoặc Safari.");return;}
+  var txt=clean(t),parts=(txt.match(/[^.!?]+[.!?]*/g)||[txt]).map(function(s){return s.trim()}).filter(Boolean);
+  var v=pick(g),gk=v&&(gend(v)==g||PRE.test(v.name)),g0=GEN,d=false,st=false,i=0,tm;
+  var fin=function(){if(d)return;d=true;clearTimeout(tm);if(g0==GEN&&cb)cb();};
+  tm=setTimeout(fin,Math.max(3000,txt.length*140/RATE+parts.length*400+1500));
+
+  function nx(){
+    if(g0!=GEN||d)return;
+    if(i>=parts.length){fin();return;}
+    var p=parts[i++],u=new SpeechSynthesisUtterance(p);
+    u.lang=v?v.lang:"en-US";
+    if(v)u.voice=v;
+    var e=p.slice(-1),sp=/^([A-Za-z0-9]{1,5}[,.] ?){2,}/.test(p),pt=gk?1:(g=="W"?1.05:.92),rt=RATE;
+    if(sp)rt*=.88;else if(e=="?"){pt+=.1;rt*=.97;}else if(e=="!"){pt+=.12;rt*=1.04;}
+    u.pitch=Math.max(.85,Math.min(1.3,pt));
+    u.rate=Math.max(.5,Math.min(1.6,rt));
+    u.onstart=function(){st=true;wn("");};
+    u.onend=function(){if(i>=parts.length)fin();else setTimeout(nx,sp?60:140);};
+    u.onerror=fin;
+    window._u=u;
+    try{TTS.resume();}catch(x){}
+    if(i==1&&window._cx){window._cx=false;setTimeout(function(){TTS.speak(u);},80);}else TTS.speak(u);
+  }
+  setTimeout(function(){if(!st&&g0==GEN&&!d)wn("Máy chưa phát được giọng. Hãy mở link bằng Chrome hoặc Safari (không mở trong Zalo), tắt chế độ im lặng và tăng âm lượng.");},3000);
+  nx();
+}
+
+function initV(){
+  try{VW=VW||localStorage.getItem("vW");VM=VM||localStorage.getItem("vM");}catch(e){}
+  var L=vlist();
+  [].forEach.call(document.querySelectorAll(".vp"),function(s){
+    var g=s.dataset.g,c=pick(g);
+    s.innerHTML=L.slice().sort(function(a,b){return qv(b)-qv(a)}).map(function(v){
+      return '<option value="'+(v.voiceURI||v.name)+'">'+(g=="W"?"Nữ: ":"Nam: ")+v.name+'</option>';
+    }).join("");
+    if(c)s.value=c.voiceURI||c.name;
+  });
+}
+function setV(g,n){
+  if(g=="W")VW=n;else VM=n;
+  try{localStorage.setItem(g=="W"?"vW":"vM",n);}catch(e){}
+  initV();
+}
+
+var GEN=0;
+function stop(){
+  GEN++;
+  clearTimeout(loopTimer);
+  loopTimer=null;
+  window._cx=TTS&&(TTS.speaking||TTS.pending);
+  stopF=true;
+  if(TTS)TTS.cancel();
+  [].forEach.call(document.querySelectorAll(".pl"),function(e){e.classList.remove("pl");});
+}
+
+function syncLoop(){
+  [].forEach.call(document.querySelectorAll("button.lp"),function(b){
+    b.classList.toggle("on",loopF);
+    b.textContent=loopF?"🔁 Lặp lại: Bật":"🔁 Lặp lại: Tắt";
+  });
+}
+
+function one(e){
+  stop();stopF=false;
+  e.classList.add("pl");
+  var l=D[e.dataset.k][e.dataset.i];
+  say(l[0],l[1],function(){e.classList.remove("pl");});
+}
+
+// Đọc cả đoạn và tự lặp lại từ đầu nếu đang bật loopF
+function all(k){
+  stop();stopF=false;
+  var els=document.querySelectorAll("#"+k+" .line"),g0=GEN;
+  (function run(){
+    if(stopF||g0!=GEN)return;
+    var i=0;
+    (function nx(){
+      if(stopF||g0!=GEN)return;
+      if(i>=els.length){
+        if(loopF){
+          loopTimer=setTimeout(function(){
+            if(!stopF&&loopF&&g0==GEN){
+              if(els[0])els[0].scrollIntoView({block:"nearest",behavior:"smooth"});
+              run();
+            }
+          },900);
+        }
+        return;
+      }
+      var e=els[i],l=D[k][i];
+      i++;
+      e.classList.add("pl");
+      e.scrollIntoView({block:"nearest",behavior:"smooth"});
+      say(l[0],l[1],function(){
+        e.classList.remove("pl");
+        setTimeout(nx,450);
+      });
+    })();
+  })();
+}
+
+// Xử lý sự kiện click trên các nút điều khiển
+document.addEventListener("click",function(ev){
+  var t=ev.target,e;
+  if((e=t.closest(".line")))return one(e);
+  if(t.dataset.play)return all(t.dataset.play);
+  if(t.hasAttribute("data-stop"))return stop();
+  if(t.hasAttribute("data-loop")){
+    loopF=!loopF;
+    if(!loopF){clearTimeout(loopTimer);loopTimer=null;}
+    syncLoop();
+    return;
+  }
+  if(t.hasAttribute("data-vi"))return document.querySelector(".slide.on").classList.toggle("showvi");
+  if(t.hasAttribute("data-tv")){
+    stop();stopF=false;
+    say("W","Hello! It’s a pleasure to meet you.",function(){
+      say("M","The pleasure is mine. How are you?");
+    });
+  }
+});
+
+// Điều hướng chuyển slide
+function go(n){
+  stop();
+  cur=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,i){s.classList.toggle("on",i==cur);});
+  document.getElementById("pg").textContent=(cur+1)+" / "+S.length;
+  document.getElementById("tm").textContent=S[cur].dataset.t;
+  document.getElementById("m").scrollTop=0;
+  try{location.hash=cur+1;}catch(e){}
+}
+document.getElementById("pv").onclick=function(){go(cur-1);};
+document.getElementById("nx").onclick=function(){go(cur+1);};
+document.addEventListener("keydown",function(e){
+  var tag=e.target&&e.target.tagName;
+  if(tag=="INPUT"||tag=="SELECT"||tag=="TEXTAREA")return;
+  if(e.key=="ArrowRight")go(cur+1);
+  if(e.key=="ArrowLeft")go(cur-1);
+});
+
+// Chèn nút 🔁 Lặp lại và ô chọn tốc độ vào các thanh .bar.spd
+[].forEach.call(document.querySelectorAll(".bar.spd"),function(b){
+  if(b.querySelector("[data-play]")){
+    b.insertAdjacentHTML("beforeend",'<button class="g lp" data-loop>🔁 Lặp lại: Tắt</button>');
+  }
+  b.insertAdjacentHTML("beforeend",'<select class="sp"><option value=".75">Chậm</option><option value=".95" selected>Vừa</option><option value="1.1">Bình thường nhanh</option></select>');
+});
+syncLoop();
+
+if(TTS){TTS.onvoiceschanged=initV;setTimeout(initV,300);}
+initV();
+
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.classList.contains("vp"))setV(t.dataset.g,t.value);
+  if(t.classList.contains("sp")){
+    RATE=+t.value;
+    [].forEach.call(document.querySelectorAll(".sp"),function(x){x.value=t.value;});
+  }
+});
+
+// Hệ thống bài tập tương tác & chấm điểm tự động
+function nz(s){return(s||"").toLowerCase().replace(/[\s.,!?:'’"“”$@\-]/g,"");}
+function rx(id){
+  var box=document.getElementById(id);
+  if(!box)return;
+  var h="";
+  EX[id].forEach(function(q,i){
+    h+='<div class="q"><span>'+(i+1)+'.</span> '+(q[3]?'<button class="g" data-say="'+id+':'+i+'">▶</button> ':'')+q[0]+' '+(q[2]?'<select data-i="'+i+'"><option value="">–</option>'+q[2].map(function(o){return'<option>'+o+'</option>'}).join("")+'</select>':'<input data-i="'+i+'" autocomplete="off" autocapitalize="off">')+' <b class="r"></b></div>';
+  });
+  h+='<div class="bar"><button data-chk="'+id+'">Kiểm tra</button><button class="g" data-ans="'+id+'">Hiện đáp án</button><button class="g" data-rst="'+id+'">Làm lại</button> <b class="sc"></b></div>';
+  box.innerHTML=h;
+}
+Object.keys(EX).forEach(rx);
+
+document.addEventListener("click",function(ev){
+  var t=ev.target,id;
+  if(t.dataset.say){
+    var p=t.dataset.say.split(":");
+    stop();stopF=false;
+    say("W",EX[p[0]][p[1]][3]);
+    return;
+  }
+  id=t.dataset.chk||t.dataset.ans||t.dataset.rst;
+  if(!id)return;
+  var box=document.getElementById(id),n=0;
+  [].forEach.call(box.querySelectorAll("[data-i]"),function(f){
+    var q=EX[id][f.dataset.i],r=f.parentNode.querySelector(".r");
+    if(t.dataset.rst){f.value="";r.textContent="";return;}
+    if(t.dataset.ans){f.value=q[1][0];r.textContent="";return;}
+    var ok=q[1].some(function(a){return nz(a)==nz(f.value);});
+    if(ok)n++;
+    r.textContent=ok?"✓":"✗";
+    r.className="r "+(ok?"ok":"bad");
+  });
+  box.querySelector(".sc").textContent=t.dataset.chk?"Đúng "+n+"/"+EX[id].length:"";
+});
+
+// Mở slide theo URL hash
+var h=parseInt((location.hash||"").slice(1));
+go(h>0?h-1:0);
+</script>
+</body>
+</html>
