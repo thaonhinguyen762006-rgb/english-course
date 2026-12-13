@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Anh giao tiếp – Buổi 9: Nhờ vả, xin phép &amp; đề nghị giúp đỡ</title>
+<style>
+/* Biến màu cho chế độ sáng (Light mode) và hỗ trợ vùng an toàn trên điện thoại */
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6679;--ac:#2557d6;--ac2:#e8eefc;--w:#c2417b;--w2:#fbe9f2;--m:#1f7a5a;--m2:#e4f5ee;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Tự động thích ứng chế độ tối (Dark mode) theo hệ thống */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef1f8;--mu:#a3adc2;--ac:#7ea2ff;--ac2:#222c4a;--w:#f08ab9;--w2:#3a2231;--m:#5fd4a6;--m2:#1d3a30;--bd:#2d3550}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#eef1f8;--mu:#a3adc2;--ac:#7ea2ff;--ac2:#222c4a;--w:#f08ab9;--w2:#3a2231;--m:#5fd4a6;--m2:#1d3a30;--bd:#2d3550}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+/* Thanh tiêu đề phía trên */
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-size:13px;color:var(--mu);gap:8px}
+.chip{background:var(--ac2);color:var(--ac);padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+/* Vùng nội dung chính chứa các slide */
+main{flex:1;overflow-y:auto;padding:0 18px 12px}
+.slide{display:none;max-width:980px;margin:0 auto}.slide.on{display:block}
+h1{font-size:34px;margin:8px 0}h2{font-size:26px;margin:4px 0 10px}h3{font-size:17px;margin:0 0 6px;color:var(--ac)}
+p{margin:6px 0}.mu{color:var(--mu)}
+/* Lưới thẻ nội dung linh hoạt */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card ul{margin:4px 0;padding-left:18px}.card li{margin:4px 0}
+.en{font-weight:600}.vi{color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--ac2);color:var(--ac)}
+/* Dòng hội thoại phân biệt giọng Nữ (W) & Nam (M) */
+.line{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:8px 10px;margin:6px 0;border:1px solid var(--bd);cursor:pointer}
+.line.W{background:var(--w2);border-left:5px solid var(--w)}.line.M{background:var(--m2);border-left:5px solid var(--m)}
+.line.pl{outline:2px solid var(--ac)}
+.who{min-width:62px;font-size:12px;font-weight:700}.W .who{color:var(--w)}.M .who{color:var(--m)}
+.line .vi{display:none}.showvi .line .vi{display:block}
+/* Thanh nút bấm và trạng thái nút lặp lại */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+button{font:inherit;font-size:14px;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ac)}
+button.lp.on{background:var(--m);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mu);font-size:13px}
+.act{border-left:4px solid var(--ac);padding:6px 12px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0}
+.act b{color:var(--ac)}
+/* Thanh điều hướng chuyển slide phía dưới */
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:var(--card)}
+.note{font-size:13px;color:var(--mu)}
+select{font:inherit;font-size:13px;max-width:210px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+/* Bài tập tương tác */
+.q{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);min-width:150px}
+.ok{color:var(--m)}.bad{color:#d33}.sc{color:var(--ac)}.ex{margin-top:6px}
+.ov{border:2px solid var(--ac);border-radius:999px;padding:0 8px;white-space:nowrap;font-weight:700}
+</style></head><body>
+
+<!-- Thanh tiêu đề buổi học -->
+<div class="top"><span id="ttl">Buổi 9 · Nhờ vả, xin phép &amp; đề nghị giúp đỡ</span><span class="chip" id="tm"></span></div>
+<div class="note" style="padding:0 18px">Nghe trên điện thoại: mở link bằng Chrome hoặc Safari, tắt chế độ im lặng, tăng âm lượng. Không mở trong Zalo hoặc trình duyệt trong app.</div>
+
+<!-- Bộ chọn giọng đọc Nữ / Nam -->
+<details class="note" style="padding:0 18px">
+  <summary>Giọng nghe lạ? Bấm để đổi giọng</summary>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+    <select class="vp" data-g="W"></select>
+    <select class="vp" data-g="M"></select>
+    <button class="g" data-tv>Thử giọng</button>
+  </div>
+</details>
+<div id="warn" class="note" style="display:none;padding:6px 18px;color:#d33"></div>
+
+<!-- Khu vực chứa 19 slide (Mở trang vào thẳng Slide 1: Hội thoại 1) -->
+<main id="m">
+
+<!-- Slide 1: Hội thoại 1 (15 câu) -->
+<section class="slide" data-t="Hội thoại 1">
+  <span class="tag">Hội thoại 1</span>
+  <h2>Xin dùng phòng họp, mượn đồ &amp; nhờ hỗ trợ (15 câu)</h2>
+  <p class="mu">Tình huống: chuẩn bị cuộc họp lúc 10 giờ, đồng nghiệp Nữ xin dùng phòng họp B, mượn sạc laptop 1 tiếng, nhờ bật máy chiếu và mượn 2 ghế. Nữ = người xin phép/nhờ, Nam = đồng nghiệp hỗ trợ.</p>
+  <div class="bar spd">
+    <button data-play="d1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="d1"></div>
+  <p class="note">Bấm vào từng câu để nghe lại. Có thể bật tự lặp lại và đổi tốc độ ở thanh điều khiển phía trên.</p>
+</section>
+
+<!-- Slide 2: Bóc tách hội thoại 1 -->
+<section class="slide" data-t="Bóc tách hội thoại 1">
+  <h2>Bóc tách từ Hội thoại 1</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mẫu câu xin phép, nhờ vả &amp; đề nghị giúp</h3>
+      <table>
+        <tr><td class="en">Do you mind if I use Meeting Room B at ten?</td><td class="vi">Bạn có phiền nếu tôi dùng phòng họp B lúc 10h không?</td></tr>
+        <tr><td class="en">Could I borrow your laptop charger for an hour?</td><td class="vi">Tôi mượn sạc laptop của bạn 1 tiếng được không?</td></tr>
+        <tr><td class="en">Shall I unplug it for you?</td><td class="vi">Để tôi rút dây giúp bạn nhé?</td></tr>
+        <tr><td class="en">Could you do me a favour?</td><td class="vi">Bạn giúp tôi một việc được không?</td></tr>
+        <tr><td class="en">Would it be OK if I borrowed two extra chairs?</td><td class="vi">Tôi mượn thêm hai cái ghế có ổn không?</td></tr>
+        <tr><td class="en">Would you like me to test the microphone too?</td><td class="vi">Bạn có muốn tôi thử luôn micro không?</td></tr>
+        <tr><td class="en">You don’t have to do that.</td><td class="vi">Bạn không cần phải làm vậy đâu</td></tr>
+        <tr><td class="en">I’d really appreciate it!</td><td class="vi">Tôi thật sự rất cảm kích!</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Cụm từ &amp; thành ngữ</h3>
+      <table>
+        <tr><td class="en"><span class="ov">go ahead</span></td><td class="vi">cứ tự nhiên / cứ làm đi</td></tr>
+        <tr><td class="en"><span class="ov">be my guest</span></td><td class="vi">cứ tự nhiên (đồng ý lịch sự)</td></tr>
+        <tr><td class="en"><span class="ov">help yourself</span></td><td class="vi">cứ tự nhiên lấy dùng</td></tr>
+        <tr><td class="en"><span class="ov">no worries</span></td><td class="vi">không có gì / đừng ngại</td></tr>
+        <tr><td class="en">it’s no trouble</td><td class="vi">không phiền gì đâu</td></tr>
+        <tr><td class="en">do me a favour</td><td class="vi">giúp tôi một việc</td></tr>
+        <tr><td class="en">turn on the projector</td><td class="vi">bật máy chiếu</td></tr>
+        <tr><td class="en">spare chairs</td><td class="vi">ghế dư / ghế dự phòng</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3: Ngữ pháp 1 -->
+<section class="slide" data-t="Ngữ pháp 1">
+  <span class="tag">Ngữ pháp 1</span>
+  <h2>Modals xin phép &amp; nhờ vả lịch sự</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">Do you mind if I use Meeting Room B?</p>
+      <p class="en">Could I borrow your laptop charger?</p>
+      <p class="en">Would it be OK if I borrowed two chairs?</p>
+    </div>
+    <div class="card">
+      <h3>Mức độ lịch sự &amp; cách trả lời</h3>
+      <table>
+        <tr><td class="en">Can I + V?</td><td>thân mật (bạn bè, đồng nghiệp gần)</td></tr>
+        <tr><td class="en">Could I / May I + V?</td><td>lịch sự, chuẩn công sở</td></tr>
+        <tr><td class="en">Do you mind if I + V (hiện tại)?</td><td>rất lịch sự</td></tr>
+        <tr><td class="en">Would it be OK if I + V-ed?</td><td>cực kỳ lịch sự, thận trọng</td></tr>
+      </table>
+      <p class="vi"><b>Lưu ý quan trọng:</b> Với <i>Do you mind if I…?</i>, nếu <b>đồng ý</b> hãy trả lời <i><b>Not at all! / No, go ahead!</b></i> (nghĩa là “Không phiền chút nào”).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: Ngữ pháp 2 -->
+<section class="slide" data-t="Ngữ pháp 2">
+  <span class="tag">Ngữ pháp 2</span>
+  <h2>Offers – Đề nghị giúp đỡ</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">Shall I unplug it for you?</p>
+      <p class="en">Would you like me to test the microphone?</p>
+      <p class="en">I’ll turn on the projector right now.</p>
+      <p class="en">Let me carry one of the chairs.</p>
+    </div>
+    <div class="card">
+      <h3>4 mẫu đề nghị phổ biến</h3>
+      <table>
+        <tr><td class="en">Shall I + V?</td><td>Để tôi… nhé? (lịch sự, hỏi ý)</td></tr>
+        <tr><td class="en">Would you like me to + V?</td><td>Bạn có muốn tôi… không?</td></tr>
+        <tr><td class="en">I’ll + V</td><td>Để tôi… (quyết định giúp ngay)</td></tr>
+        <tr><td class="en">Let me + V</td><td>Để tôi… cho (thân thiện)</td></tr>
+      </table>
+      <p class="vi">Đáp lại: <i>That’s very kind of you. / Thanks, I’d really appreciate it.</i> hoặc từ chối nhẹ: <i>Thanks, I’ve got it. / You don’t have to.</i></p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: Bài tập 1 -->
+<section class="slide" data-t="Bài tập 1">
+  <h2>Bài tập 1: Xin phép, nhờ vả &amp; đề nghị giúp đỡ</h2>
+  <p class="mu">Chọn đáp án đúng nhất cho 10 câu.</p>
+  <div class="ex" id="ex1"></div>
+</section>
+
+<!-- Slide 6: Luyện nghe 1 -->
+<section class="slide" data-t="Luyện nghe 1">
+  <h2>Luyện nghe 1: Nghe &amp; điền từ (Hội thoại 1)</h2>
+  <p class="mu">Bấm ▶ nghe câu rồi gõ từ còn thiếu (10 câu). Có thể đổi tốc độ.</p>
+  <div class="bar spd"></div>
+  <div class="ex" id="ex2"></div>
+</section>
+
+<!-- Slide 7: Luyện nói 1 & Role-play -->
+<section class="slide" data-t="Luyện nói 1">
+  <h2>Luyện nói 1 &amp; Role-play: Chuỗi nhờ vả công sở</h2>
+  <p class="mu">Nghe từng câu rồi nhắc theo thật to. Sau đó thực hành Role-play 5 tình huống liên tiếp.</p>
+  <div class="bar spd">
+    <button data-play="sp1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="sp1"></div>
+  <div class="act"><b>Role-play chuỗi 5 tình huống liên tiếp</b> (1) Xin mở cửa sổ → (2) Mượn bút/sạc → (3) Nhờ giữ cửa thang máy → (4) Xin dùng phòng họp 15 phút → (5) Đề nghị giúp mang tài liệu. Đổi vai sau 1 lượt.</div>
+</section>
+
+<!-- Slide 8: Hội thoại 2 (15 câu) -->
+<section class="slide" data-t="Hội thoại 2">
+  <span class="tag">Hội thoại 2</span>
+  <h2>Nhờ giúp gấp, từ chối khéo &amp; hẹn thay thế (15 câu)</h2>
+  <p class="mu">Tình huống: Nam nhờ đồng nghiệp Nữ giúp báo cáo quý gấp lúc 5 giờ. Nữ bận họp khách lúc 2 giờ nên từ chối khéo và đề xuất soát slide tóm tắt lúc 3 giờ thay thế, cuối cùng rủ đặt trà sữa. Nam = người nhờ, Nữ = người đáp.</p>
+  <div class="bar spd">
+    <button data-play="d2">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="d2"></div>
+  <p class="note">Bấm vào từng câu để nghe lại. Có thể bật tự lặp lại và đổi tốc độ ở thanh điều khiển phía trên.</p>
+</section>
+
+<!-- Slide 9: Bóc tách hội thoại 2 -->
+<section class="slide" data-t="Bóc tách hội thoại 2">
+  <h2>Bóc tách từ Hội thoại 2</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mẫu câu nhờ giúp &amp; từ chối khéo</h3>
+      <table>
+        <tr><td class="en">Could you give me a hand with…?</td><td class="vi">Bạn phụ tôi một tay với… được không?</td></tr>
+        <tr><td class="en">I’m tied up in a client meeting at two.</td><td class="vi">Tôi kẹt họp khách hàng lúc 2h</td></tr>
+        <tr><td class="en">I’m completely swamped until three.</td><td class="vi">Tôi ngập đầu việc đến 3h</td></tr>
+        <tr><td class="en">You don’t have to redo the whole file.</td><td class="vi">Bạn không cần làm lại cả file đâu</td></tr>
+        <tr><td class="en">Leave it with me — I’ll take care of it.</td><td class="vi">Cứ để đó cho tôi — tôi lo cho</td></tr>
+        <tr><td class="en">You can count on me.</td><td class="vi">Bạn cứ yên tâm tin tưởng ở tôi</td></tr>
+        <tr><td class="en">I owe you one!</td><td class="vi">Tôi nợ bạn một lần nhé!</td></tr>
+        <tr><td class="en">Count me in! / It’s on me.</td><td class="vi">Cho tôi tham gia với! / Để tôi mời.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Cụm từ &amp; thành ngữ</h3>
+      <table>
+        <tr><td class="en"><span class="ov">give me a hand</span></td><td class="vi">giúp tôi một tay</td></tr>
+        <tr><td class="en"><span class="ov">I owe you one</span></td><td class="vi">tôi nợ bạn một ân tình</td></tr>
+        <tr><td class="en"><span class="ov">count me in</span></td><td class="vi">tính tôi vào / cho tôi tham gia</td></tr>
+        <tr><td class="en"><span class="ov">you can count on me</span></td><td class="vi">bạn có thể trông cậy vào tôi</td></tr>
+        <tr><td class="en">tied up / swamped</td><td class="vi">bận kín lịch / ngập đầu việc</td></tr>
+        <tr><td class="en">leave it with me</td><td class="vi">cứ giao cho tôi</td></tr>
+        <tr><td class="en">take care of</td><td class="vi">lo liệu, xử lý</td></tr>
+        <tr><td class="en">quarterly report</td><td class="vi">báo cáo quý</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: Ngữ pháp 3 -->
+<section class="slide" data-t="Ngữ pháp 3">
+  <span class="tag">Ngữ pháp 3</span>
+  <h2>need to / have to / don’t have to</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Từ hội thoại</h3>
+      <p class="en">I have to send the quarterly report by five.</p>
+      <p class="en">I need to finish the numbers first.</p>
+      <p class="en">You don’t have to check every single page.</p>
+    </div>
+    <div class="card">
+      <h3>Phân biệt nghĩa vụ &amp; không bắt buộc</h3>
+      <table>
+        <tr><td class="en">have to + V</td><td>phải làm (quy định, hạn chót bên ngoài)</td></tr>
+        <tr><td class="en">need to + V</td><td>cần làm (nhu cầu thực tế để đạt mục tiêu)</td></tr>
+        <tr><td class="en">don’t have to + V</td><td><b>không bắt buộc</b> (làm hay không đều được)</td></tr>
+        <tr><td class="en">mustn’t + V</td><td><b>cấm / không được phép</b> (khác hẳn don’t have to!)</td></tr>
+      </table>
+      <p class="vi">Ví dụ: <i>You don’t have to stay late</i> (không cần ở lại muộn) ≠ <i>You mustn’t share this file</i> (cấm chia sẻ file này).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: Thành ngữ -->
+<section class="slide" data-t="Thành ngữ">
+  <span class="tag">Thành ngữ</span>
+  <h2>4 cụm cốt lõi khi nhờ vả &amp; hỗ trợ</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. give someone a hand</h3>
+      <p class="vi">Giúp ai đó một tay.</p>
+      <p class="en">“Could you give me a hand with these boxes?”</p>
+    </div>
+    <div class="card">
+      <h3>2. be my guest</h3>
+      <p class="vi">Cứ tự nhiên nhé (đồng ý lịch sự khi ai xin phép).</p>
+      <p class="en">“May I use your pen?” – “Be my guest!”</p>
+    </div>
+    <div class="card">
+      <h3>3. you can count on me</h3>
+      <p class="vi">Bạn cứ yên tâm trông cậy vào tôi.</p>
+      <p class="en">“I’ll send the slides by three — you can count on me.”</p>
+    </div>
+    <div class="card">
+      <h3>4. I owe you one</h3>
+      <p class="vi">Tôi nợ bạn một lần nhé (cảm ơn khi được giúp).</p>
+      <p class="en">“Thanks for covering my shift. I owe you one!”</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: Phát âm & Nghe -->
+<section class="slide" data-t="Phát âm &amp; Nghe">
+  <span class="tag">Phát âm &amp; Nghe</span>
+  <h2>Âm yếu /ə/ (schwa), Weak forms &amp; Nối âm</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Weak forms (âm lướt /ə/)</h3>
+      <ul>
+        <li><span class="en"><b>can</b> /kən/</span>: <i>I can help you at three.</i></li>
+        <li><span class="en"><b>to</b> /tə/</span>: <i>I need to finish this report.</i></li>
+        <li><span class="en"><b>for</b> /fər/</span>: <i>Thanks for waiting.</i></li>
+        <li><span class="en"><b>of</b> /əv/</span>: <i>I’ll take care of it.</i></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Nối âm khi nhờ vả tự nhiên</h3>
+      <ul>
+        <li><span class="en"><b>Could you</b> → /ˈkʊdʒə/</span> (<i>Could you help me?</i>)</li>
+        <li><span class="en"><b>Would you</b> → /ˈwʊdʒə/</span> (<i>Would you like me to…?</i>)</li>
+        <li><span class="en"><b>Do you mind if I</b> → /maɪnd ɪf aɪ/</span></li>
+        <li><span class="en"><b>give me a hand</b> → /ˈɡɪv miː ə hænd/</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 13: Bài tập 2 -->
+<section class="slide" data-t="Bài tập 2">
+  <h2>Bài tập 2: need to / have to / don’t have to &amp; Thành ngữ</h2>
+  <p class="mu">Chọn đáp án đúng cho 10 câu.</p>
+  <div class="ex" id="ex3"></div>
+</section>
+
+<!-- Slide 14: Bài tập 3 -->
+<section class="slide" data-t="Bài tập 3">
+  <h2>Bài tập 3: Sắp xếp, viết lại lịch sự &amp; dịch câu</h2>
+  <p class="mu">Gõ câu hoàn chỉnh cho 8 câu bên dưới. Bấm “Hiện đáp án” để đối chiếu.</p>
+  <div class="ex" id="ex4"></div>
+</section>
+
+<!-- Slide 15: Luyện nghe 2 -->
+<section class="slide" data-t="Luyện nghe 2">
+  <h2>Luyện nghe 2: Nghe &amp; điền từ (Hội thoại 2)</h2>
+  <p class="mu">Bấm ▶ nghe câu rồi gõ từ còn thiếu (10 câu).</p>
+  <div class="bar spd"></div>
+  <div class="ex" id="ex5"></div>
+</section>
+
+<!-- Slide 16: Luyện nói 2 -->
+<section class="slide" data-t="Luyện nói 2">
+  <h2>Luyện nói 2: Từ chối khéo &amp; Phản xạ nhanh</h2>
+  <p class="mu">Nghe và nhắc theo 6 câu từ chối khéo, sau đó bấm nghe 8 câu hỏi phản xạ bên dưới để tự trả lời ngay.</p>
+  <div class="bar spd">
+    <button data-play="sp2">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="sp2"></div>
+  <div class="card" style="margin-top:12px">
+    <h3>8 câu phản xạ nhanh (bấm từng câu để nghe &amp; tự đáp lại)</h3>
+    <div class="bar spd">
+      <button data-play="sp3">▶ Nghe cả đoạn</button>
+      <button class="g" data-stop>■ Dừng</button>
+      <button class="g" data-vi>Hiện/ẩn dịch</button>
+    </div>
+    <div class="dlg" id="sp3"></div>
+  </div>
+</section>
+
+<!-- Slide 17: Tự nói & Wrap-up -->
+<section class="slide" data-t="Tự nói &amp; Wrap-up">
+  <span class="tag">Tự nói &amp; Chốt buổi</span>
+  <h2>Độc thoại mẫu: A time someone helped me out</h2>
+  <p class="mu">Nghe đoạn mẫu 5 câu rồi tự kể lại một lần ai đó đã giúp bạn trong 1–2 phút.</p>
+  <div class="bar spd">
+    <button data-play="mono1">▶ Nghe cả đoạn</button>
+    <button class="g" data-stop>■ Dừng</button>
+    <button class="g" data-vi>Hiện/ẩn dịch</button>
+  </div>
+  <div class="dlg" id="mono1"></div>
+  <div class="act"><b>Khung nói Point – Reason – Example</b> (1) <b>Point:</b> Ai đã giúp bạn &amp; lúc nào → (2) <b>Reason:</b> Vì sao lúc đó bạn cần giúp gấp → (3) <b>Example:</b> Họ đã làm cụ thể gì &amp; bạn cảm ơn thế nào.</div>
+  <div class="act"><b>Wrap-up (5 phút)</b> Mỗi học viên nói 1 câu chốt: <i>“Tuần này mình sẽ dùng cụm … khi nhờ/từ chối …”</i> và giáo viên nhắc 3 lỗi hay gặp (nhầm <i>Yes/Not at all</i> với <i>Do you mind</i>, nhầm <i>don’t have to</i> với <i>mustn’t</i>).</div>
+</section>
+
+<!-- Slide 18: Kiểm tra nhanh tổng hợp -->
+<section class="slide" data-t="Kiểm tra nhanh">
+  <h2>Kiểm tra nhanh tổng hợp Buổi 9</h2>
+  <p class="mu">16 câu ôn toàn bộ ngữ pháp, từ vựng, thành ngữ và câu đáp lại lịch sự.</p>
+  <div class="ex" id="ex6"></div>
+</section>
+
+<!-- Slide 19: Thảo luận thêm (đẩy xuống cuối) -->
+<section class="slide" data-t="Thảo luận thêm">
+  <span class="tag">Mở rộng / Thảo luận</span>
+  <h2>Thảo luận thêm: Văn hóa nhờ vả &amp; giúp đỡ</h2>
+  <p class="mu">Hỏi đáp theo cặp (8–10 phút) để mở rộng giao tiếp tự nhiên cuối buổi.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>4 câu hỏi thảo luận theo cặp</h3>
+      <ul>
+        <li><span class="en">Do you find it easy or hard to ask for help at work? Why?</span><div class="vi">Bạn thấy việc nhờ giúp đỡ ở chỗ làm dễ hay khó? Vì sao?</div></li>
+        <li><span class="en">How do you politely say no when you are swamped?</span><div class="vi">Bạn thường từ chối khéo thế nào khi đang ngập đầu việc?</div></li>
+        <li><span class="en">Who is the person you can always count on?</span><div class="vi">Ai là người bạn luôn có thể tin tưởng trông cậy?</div></li>
+        <li><span class="en">What small favour makes your day much better?</span><div class="vi">Một sự giúp đỡ nhỏ nào khiến ngày của bạn tốt hơn hẳn?</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tóm tắt mục tiêu Buổi 9</h3>
+      <ul>
+        <li><b>Hội thoại 1 (15 câu):</b> Xin phép dùng phòng họp, mượn sạc &amp; nhờ hỗ trợ.</li>
+        <li><b>Hội thoại 2 (15 câu):</b> Nhờ báo cáo gấp, từ chối khéo &amp; đề xuất thay thế.</li>
+        <li><b>Ngữ pháp:</b> Modals xin phép/nhờ, Offers, <i>need to / have to / don’t have to</i>.</li>
+        <li><b>Phát âm:</b> Âm yếu /ə/, weak forms &amp; nối âm tự nhiên.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Thanh điều hướng chuyển slide -->
+<nav>
+  <button class="g" id="pv">← Trước</button>
+  <span class="note" id="pg"></span>
+  <button id="nx">Sau →</button>
+</nav>
+
+<script>
+// Dữ liệu hội thoại, luyện nói và độc thoại mẫu
+var D={
+  d1:[
+    ["W","Excuse me, Tom. Do you mind if I use Meeting Room B at ten?","Xin lỗi Tom. Bạn có phiền nếu tôi dùng phòng họp B lúc 10 giờ không?"],
+    ["M","Not at all! Go ahead. Nobody booked it for this morning.","Không phiền chút nào! Bạn cứ tự nhiên. Sáng nay chưa ai đặt phòng đó cả."],
+    ["W","Great, thank you! Also, could I borrow your laptop charger for an hour?","Tuyệt, cảm ơn bạn! Ngoài ra, tôi mượn sạc laptop của bạn một tiếng được không?"],
+    ["M","Sure, be my guest. My battery is already full anyway.","Được chứ, cứ tự nhiên. Dù sao pin máy tôi cũng đầy rồi."],
+    ["W","That’s a lifesaver. Shall I grab it from your desk?","Cứu tinh luôn đấy. Để tôi tự lấy trên bàn bạn nhé?"],
+    ["M","Shall I unplug it for you? The cable is stuck behind the monitor.","Để tôi rút dây giúp bạn nhé? Dây bị kẹt sau màn hình ấy."],
+    ["W","Oh, thank you! Sorry to bother you.","Ồ, cảm ơn bạn! Xin lỗi đã làm phiền."],
+    ["M","No worries, it’s no trouble at all. Here you go.","Không có gì, chẳng phiền chút nào đâu. Của bạn đây."],
+    ["W","Could you do me one more favour before my clients arrive?","Bạn giúp tôi thêm một việc nữa trước khi khách đến được không?"],
+    ["M","Of course. What do you need?","Tất nhiên rồi. Bạn cần gì nào?"],
+    ["W","Could you help me turn on the projector? The remote isn’t working.","Bạn giúp tôi bật máy chiếu được không? Điều khiển không ăn pin."],
+    ["M","Sure, I’ll turn it on from the wall switch. Would you like me to test the microphone too?","Được, tôi bật từ công tắc tường cho. Bạn có muốn tôi thử luôn micro không?"],
+    ["W","Oh, you don’t have to do that — it’s just a small meeting. Would it be OK if I borrowed two extra chairs from your area?","Ồ, bạn không cần làm vậy đâu — chỉ là cuộc họp nhỏ thôi. Tôi mượn thêm hai cái ghế từ khu bạn có ổn không?"],
+    ["M","Help yourself! There are plenty of spare chairs by the window.","Cứ tự nhiên lấy nhé! Có nhiều ghế dư ở cạnh cửa sổ lắm."],
+    ["W","Thanks so much, Tom. I’d really appreciate it!","Cảm ơn Tom nhiều lắm. Tôi thật sự rất cảm kích!"]
+  ],
+  d2:[
+    ["M","Hey Linh, got a minute? Could you give me a hand with the quarterly report?","Chào Linh, bạn có một phút không? Bạn phụ tôi một tay với báo cáo quý được không?"],
+    ["W","Hi Minh. What’s up? When is it due?","Chào Minh. Có chuyện gì thế? Khi nào phải nộp vậy?"],
+    ["M","I have to send it to the director by five today, and the charts are still messy.","Tôi phải gửi cho giám đốc trước 5 giờ hôm nay, mà biểu đồ vẫn còn lộn xộn quá."],
+    ["W","I’d love to help, but I’m tied up in a client meeting at two.","Tôi rất muốn giúp, nhưng tôi kẹt họp khách hàng lúc 2 giờ mất rồi."],
+    ["M","Oh, I see. Are you busy right after that too?","Ồ, tôi hiểu rồi. Ngay sau đó bạn cũng bận luôn à?"],
+    ["W","To be honest, I’m completely swamped until three.","Thật lòng là tôi ngập đầu việc cho đến tận 3 giờ."],
+    ["M","No problem, I understand. I need to finish the main numbers first anyway.","Không sao đâu, tôi hiểu mà. Dù sao tôi cũng cần làm xong số liệu chính trước."],
+    ["W","Tell you what — I can review your summary slides at three if that helps.","Thế này nhé — tôi có thể soát slide tóm tắt giúp bạn lúc 3 giờ nếu điều đó hữu ích."],
+    ["M","Really? That would be amazing! You don’t have to check every single page, just the key figures.","Thật sao? Thế thì tuyệt quá! Bạn không cần kiểm tra từng trang đâu, chỉ cần các con số chính thôi."],
+    ["W","Leave it with me. Send the draft by three, and I’ll take care of the layout and numbers.","Cứ để đó cho tôi. Gửi bản nháp trước 3 giờ nhé, tôi sẽ lo phần bố cục và số liệu."],
+    ["M","Are you sure it won’t delay your own work?","Bạn có chắc là không làm trễ việc của bạn không?"],
+    ["W","Don’t worry, you can count on me. It’ll only take twenty minutes.","Đừng lo, bạn cứ yên tâm tin tưởng ở tôi. Chỉ mất hai mươi phút thôi."],
+    ["M","You’re the best! I owe you one.","Bạn đúng là tuyệt nhất! Tôi nợ bạn một lần nhé."],
+    ["W","Haha, no big deal! By the way, are we ordering milk tea this afternoon?","Haha, có gì đâu! Nhân tiện, chiều nay nhóm mình có đặt trà sữa không?"],
+    ["M","Count me in — and it’s on me today!","Tính tôi vào nhé — và hôm nay để tôi mời!"]
+  ],
+  sp1:[
+    ["W","Do you mind if I use Meeting Room B at ten?","Bạn có phiền nếu tôi dùng phòng họp B lúc 10 giờ không?"],
+    ["M","Not at all! Go ahead.","Không phiền chút nào! Cứ tự nhiên."],
+    ["W","Could I borrow your laptop charger for an hour?","Tôi mượn sạc laptop của bạn một tiếng được không?"],
+    ["M","Sure, be my guest. Shall I unplug it for you?","Được chứ, cứ tự nhiên. Để tôi rút dây giúp bạn nhé?"],
+    ["W","Would it be OK if I borrowed two extra chairs?","Tôi mượn thêm hai cái ghế có ổn không?"],
+    ["M","Help yourself! No worries, it’s no trouble at all.","Cứ tự nhiên lấy! Không có gì, chẳng phiền đâu."]
+  ],
+  sp2:[
+    ["M","Could you give me a hand with this report right now?","Bạn phụ tôi một tay với báo cáo này ngay bây giờ được không?"],
+    ["W","I’d love to help, but I’m tied up in a client meeting at two.","Tôi rất muốn giúp, nhưng tôi kẹt họp khách hàng lúc 2 giờ."],
+    ["W","I’m completely swamped until three, so I can’t do it now.","Tôi ngập đầu việc đến 3 giờ nên giờ chưa làm được."],
+    ["W","How about I review your summary slides at three instead?","Hay là tôi soát slide tóm tắt cho bạn lúc 3 giờ thay thế nhé?"],
+    ["M","That would be amazing! You don’t have to check every page.","Thế thì tuyệt quá! Bạn không cần kiểm tra từng trang đâu."],
+    ["W","Leave it with me — you can count on me.","Cứ để đó cho tôi — bạn cứ yên tâm tin tưởng ở tôi."]
+  ],
+  sp3:[
+    ["M","Do you mind if I open the window?","Bạn có phiền nếu tôi mở cửa sổ không?"],
+    ["M","Could I borrow your pen for a second?","Tôi mượn bút của bạn một giây được không?"],
+    ["M","Would you like me to print the handouts for you?","Bạn có muốn tôi in tài liệu phát tay giúp không?"],
+    ["M","Could you give me a hand with these boxes?","Bạn phụ tôi một tay bê mấy thùng này được không?"],
+    ["M","Would it be OK if I left ten minutes early today?","Hôm nay tôi về sớm 10 phút có ổn không?"],
+    ["M","Shall I book the meeting room for tomorrow?","Để tôi đặt phòng họp cho ngày mai nhé?"],
+    ["M","Can you check my slides right now? (Try declining politely!)","Bạn xem slide giúp tôi ngay bây giờ được không? (Thử từ chối khéo!)"],
+    ["M","We’re ordering coffee — want to join?","Tụi mình đang đặt cà phê — bạn tham gia không?"]
+  ],
+  mono1:[
+    ["W","Last month, my colleague Nam really helped me out before an important client presentation.","Tháng trước, đồng nghiệp Nam đã thật sự giúp tôi rất nhiều trước một buổi thuyết trình khách hàng quan trọng."],
+    ["W","My laptop suddenly died an hour before the meeting, and I had to fix three charts on the slides.","Laptop của tôi bỗng dưng sập nguồn một tiếng trước giờ họp, mà tôi lại phải sửa ba biểu đồ trên slide."],
+    ["W","I asked if I could borrow his charger and if he could give me a hand with the formatting.","Tôi hỏi xem có mượn được sạc của anh ấy và nhờ anh ấy phụ một tay phần định dạng không."],
+    ["W","Even though he was busy, he said “No worries, leave it with me” and updated the slides in twenty minutes.","Dù đang bận, anh ấy vẫn bảo “Không sao đâu, cứ để đó cho tôi” và cập nhật xong slide trong 20 phút."],
+    ["W","Thanks to him, the presentation went smoothly, and I treated him to lunch because I definitely owed him one!","Nhờ anh ấy mà buổi thuyết trình trôi chảy, và tôi đã mời anh ấy ăn trưa vì chắc chắn tôi nợ anh ấy một lần!"]
+  ]
+};
+
+// Dữ liệu 6 bộ bài tập tương tác
+var EX={
+  ex1:[
+    ["___ you mind if I use Meeting Room B?",["Do"],["Do","Are","Will"]],
+    ["“Do you mind if I open the window?” → “___! Go ahead.”",["Not at all"],["Not at all","Yes, please","I mind"]],
+    ["Could I ___ your laptop charger for an hour?",["borrow"],["borrow","lend","give"]],
+    ["___ it be OK if I borrowed two extra chairs?",["Would"],["Would","Will","Do"]],
+    ["___ I unplug the charger for you?",["Shall"],["Shall","Would","Do"]],
+    ["Would you like me ___ the microphone too?",["to test"],["to test","test","testing"]],
+    ["___ me carry one of those chairs for you.",["Let"],["Let","Shall","Would"]],
+    ["Could you ___ me a favour?",["do"],["do","make","give"]],
+    ["“May I take a spare chair?” → “Yes, ___!”",["help yourself"],["help yourself","I owe you one","count me in"]],
+    ["Thanks for helping! I’d really ___ it.",["appreciate"],["appreciate","apologise","arrange"]]
+  ],
+  ex2:[
+    ["Do you ___ if I use Meeting Room B at ten?",["mind"],null,"Do you mind if I use Meeting Room B at ten?"],
+    ["Not at all! Go ___.",["ahead"],null,"Not at all! Go ahead."],
+    ["Could I ___ your laptop charger for an hour?",["borrow"],null,"Also, could I borrow your laptop charger for an hour?"],
+    ["Sure, be my ___.",["guest"],null,"Sure, be my guest."],
+    ["___ I unplug it for you?",["Shall"],null,"Shall I unplug it for you?"],
+    ["No ___, it’s no trouble at all.",["worries"],null,"No worries, it’s no trouble at all."],
+    ["Could you do me one more ___?",["favour","favor"],null,"Could you do me one more favour before my clients arrive?"],
+    ["Would you like me to test the ___ too?",["microphone"],null,"Would you like me to test the microphone too?"],
+    ["___ yourself! There are plenty of spare chairs.",["Help"],null,"Help yourself! There are plenty of spare chairs by the window."],
+    ["I’d really ___ it!",["appreciate"],null,"Thanks so much, Tom. I’d really appreciate it!"]
+  ],
+  ex3:[
+    ["I ___ send the quarterly report by five today.",["have to"],["have to","don’t have to","mustn’t"]],
+    ["You ___ check every single page — just the summary.",["don’t have to"],["don’t have to","mustn’t","have to"]],
+    ["You ___ share confidential client files with outsiders.",["mustn’t"],["mustn’t","don’t have to","need to"]],
+    ["I ___ finish the numbers first before designing the slides.",["need to"],["need to","don’t have to","mustn’t"]],
+    ["Could you give me a ___ with this heavy box?",["hand"],["hand","finger","help"]],
+    ["I’m ___ up in a client meeting at two.",["tied"],["tied","made","kept"]],
+    ["I’m completely ___ until three, sorry!",["swamped"],["swamped","stuffed","spared"]],
+    ["___ it with me — I’ll take care of the layout.",["Leave"],["Leave","Let","Give"]],
+    ["Don’t worry, you can ___ on me.",["count"],["count","keep","hold"]],
+    ["Thanks so much! I ___ you one.",["owe"],["owe","own","offer"]]
+  ],
+  ex4:[
+    ["Sắp xếp: mind / Do / I / if / you / sit / here",["Do you mind if I sit here","Do you mind if I sit here?"]],
+    ["Sắp xếp: hand / Could / me / you / give / a",["Could you give me a hand","Could you give me a hand?"]],
+    ["Viết lại lịch sự hơn: “Can I borrow your pen?” (dùng Could I)",["Could I borrow your pen","Could I borrow your pen?","Could I borrow your pen, please?","Could I borrow your pen, please"]],
+    ["Viết lại lịch sự hơn: “I want to help you.” (dùng Shall I)",["Shall I help you","Shall I help you?"]],
+    ["Viết lại với don’t have to: “It isn’t necessary for you to stay late.”",["You don’t have to stay late","You do not have to stay late"]],
+    ["Dịch: Bạn có thể trông cậy vào tôi.",["You can count on me"]],
+    ["Dịch: Tôi nợ bạn một lần nhé.",["I owe you one"]],
+    ["Dịch: Cho tôi tham gia với — hôm nay để tôi mời!",["Count me in, it’s on me today","Count me in - it’s on me today","Count me in, and it’s on me today","Count me in — and it’s on me today!"]]
+  ],
+  ex5:[
+    ["Could you give me a ___ with the quarterly report?",["hand"],null,"Could you give me a hand with the quarterly report?"],
+    ["I have to send it to the ___ by five today.",["director"],null,"I have to send it to the director by five today."],
+    ["I’m ___ up in a client meeting at two.",["tied"],null,"I’d love to help, but I’m tied up in a client meeting at two."],
+    ["I’m completely ___ until three.",["swamped"],null,"To be honest, I’m completely swamped until three."],
+    ["I can review your ___ slides at three.",["summary"],null,"I can review your summary slides at three if that helps."],
+    ["You don’t have to check every ___ page.",["single"],null,"You don’t have to check every single page, just the key figures."],
+    ["___ it with me. I’ll take care of the layout.",["Leave"],null,"Leave it with me. Send the draft by three, and I’ll take care of the layout and numbers."],
+    ["Don’t worry, you can ___ on me.",["count"],null,"Don’t worry, you can count on me."],
+    ["You’re the best! I ___ you one.",["owe"],null,"You’re the best! I owe you one."],
+    ["Count me ___ — and it’s on me today!",["in"],null,"Count me in — and it’s on me today!"]
+  ],
+  ex6:[
+    ["Do you mind if I ___ your charger?",["borrow"],["borrow","borrowed","borrowing"]],
+    ["Would it be OK if I ___ two chairs?",["borrowed"],["borrowed","borrow","borrowing"]],
+    ["“Do you mind if I sit here?” → “___.” (đồng ý)",["Not at all"],["Not at all","Yes, I do","Yes, I mind"]],
+    ["___ I turn on the projector for you?",["Shall"],["Shall","Would","Do"]],
+    ["Would you like me ___ the email?",["to check"],["to check","check","checking"]],
+    ["You ___ redo the whole report; just fix page two.",["don’t have to"],["don’t have to","mustn’t","have to"]],
+    ["You ___ smoke inside the meeting room.",["mustn’t"],["mustn’t","don’t have to","need to"]],
+    ["I ___ submit this file before five o’clock.",["have to"],["have to","don’t have to","mustn’t"]],
+    ["Could you ___ me a favour?",["do"],["do","make","take"]],
+    ["I’ll ___ care of the slides.",["take"],["take","do","make"]],
+    ["be my guest nghĩa là:",["cứ tự nhiên (đồng ý lịch sự)"],["cứ tự nhiên (đồng ý lịch sự)","tôi đang rất bận","tôi nợ bạn một lần"]],
+    ["give someone a hand nghĩa là:",["giúp ai đó một tay"],["giúp ai đó một tay","bắt tay làm quen","từ chối khéo"]],
+    ["swamped nghĩa là:",["ngập đầu công việc"],["ngập đầu công việc","rảnh rỗi cả ngày","không bắt buộc"]],
+    ["you can count on me nghĩa là:",["bạn có thể tin tưởng ở tôi"],["bạn có thể tin tưởng ở tôi","cho tôi tham gia với","cứ tự nhiên lấy"]],
+    ["“Thanks for helping me!” → “___”",["No worries, it’s no trouble."],["No worries, it’s no trouble.","I’m completely swamped.","You mustn’t do that."]],
+    ["“Could you help me now?” (từ chối khéo) → “___”",["I’d love to, but I’m tied up until three."],["I’d love to, but I’m tied up until three.","No, I hate helping.","Be my guest."]]
+  ]
+};
+
+// Quản lý slide, Web Speech API và chế độ tự lặp lại
+var S=[].slice.call(document.querySelectorAll(".slide"));
+var cur=0,stopF=false,loopF=false,loopTimer=null,TTS=window.speechSynthesis;
+
+// Dựng giao diện các dòng hội thoại
+Object.keys(D).forEach(function(k){
+  var el=document.getElementById(k);
+  if(!el)return;
+  var h="";
+  D[k].forEach(function(l,i){
+    h+='<div class="line '+l[0]+'" data-k="'+k+'" data-i="'+i+'"><span class="who">'+(l[0]=="W"?"🔊 Nữ":"🔊 Nam")+'</span><div><div class="en">'+l[1]+'</div><div class="vi">'+l[2]+'</div></div></div>';
+  });
+  el.innerHTML=h;
+});
+
+function clean(t){return t.replace(/\u2019/g,"'");}
+
+// Cấu hình chọn giọng Nữ (W) / Nam (M)
+var VW=null,VM=null,RATE=.95;
+function vlist(){return TTS?TTS.getVoices().filter(function(x){return/^en/i.test(x.lang)}):[];}
+var FEM=/aria|jenny|\bava\b|samantha|zira|susan|karen|moira|victoria|tessa|libby|sonia|allison|serena|emma|michelle|nicole|joanna|salli|kendra|kimberly|heather|hazel|catherine|fiona|amy|female|sfg|tpc|tpf|iob|iog/i;
+var MAL=/guy|davis|david|mark|daniel|aaron|alex\b|george|ryan|james|thomas|tony|brian|christopher|eric|steffan|oliver|arthur|gordon|rishi|evan|matthew|liam|ronald|\bmale\b|iol|iom|tpd/i;
+var PRE=/^(Google US English|Google UK English Male)$/i;
+
+function gend(v){var n=v.name+" "+(v.voiceURI||"");return FEM.test(n)?"W":(MAL.test(n.replace(/female/ig,""))?"M":"");}
+function qv(v){
+  var n=v.name,s=0;
+  if(/premium|enhanced|natural|neural|online|siri/i.test(n))s+=6;
+  if(/google/i.test(n)||/network/.test(v.voiceURI||""))s+=2;
+  if(/en[-_]US/i.test(v.lang))s+=2;
+  if(/en[-_](GB|AU)/i.test(v.lang))s+=1;
+  if(/compact|novelty|eloquence|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph|agnes|princess|hysterical/i.test(n))s-=20;
+  return s;
+}
+function bst(a){return a.slice().sort(function(x,y){return qv(y)-qv(x)})[0];}
+function pick(g){
+  var L=vlist(),sv=g=="W"?VW:VM,p;
+  if(sv&&(p=L.filter(function(x){return(x.voiceURI||x.name)==sv})[0]))return p;
+  p=L.filter(function(x){return PRE.test(x.name)&&(g=="W"?/US/:/UK/).test(x.name)})[0];
+  if(p)return p;
+  p=bst(L.filter(function(x){return gend(x)==g}));
+  if(p)return p;
+  if(g=="W")return bst(L.filter(function(x){return!gend(x)}))||bst(L);
+  var w=pick("W");
+  return bst(L.filter(function(x){return gend(x)!="W"&&x!==w}))||bst(L.filter(function(x){return x!==w}))||null;
+}
+
+function wn(m){var e=document.getElementById("warn");if(e){e.textContent=m;e.style.display=m?"block":"none";}}
+
+// Hàm phát giọng đọc theo câu
+function say(g,t,cb){
+  if(!TTS){wn("Trình duyệt này không hỗ trợ đọc giọng. Hãy mở link bằng Chrome hoặc Safari.");return;}
+  var txt=clean(t),parts=(txt.match(/[^.!?]+[.!?]*/g)||[txt]).map(function(s){return s.trim()}).filter(Boolean);
+  var v=pick(g),gk=v&&(gend(v)==g||PRE.test(v.name)),g0=GEN,d=false,st=false,i=0,tm;
+  var fin=function(){if(d)return;d=true;clearTimeout(tm);if(g0==GEN&&cb)cb();};
+  tm=setTimeout(fin,Math.max(3000,txt.length*140/RATE+parts.length*400+1500));
+
+  function nx(){
+    if(g0!=GEN||d)return;
+    if(i>=parts.length){fin();return;}
+    var p=parts[i++],u=new SpeechSynthesisUtterance(p);
+    u.lang=v?v.lang:"en-US";
+    if(v)u.voice=v;
+    var e=p.slice(-1),sp=/^([A-Za-z0-9]{1,5}[,.] ?){2,}/.test(p),pt=gk?1:(g=="W"?1.05:.92),rt=RATE;
+    if(sp)rt*=.88;else if(e=="?"){pt+=.1;rt*=.97;}else if(e=="!"){pt+=.12;rt*=1.04;}
+    u.pitch=Math.max(.85,Math.min(1.3,pt));
+    u.rate=Math.max(.5,Math.min(1.6,rt));
+    u.onstart=function(){st=true;wn("");};
+    u.onend=function(){if(i>=parts.length)fin();else setTimeout(nx,sp?60:140);};
+    u.onerror=fin;
+    window._u=u;
+    try{TTS.resume();}catch(x){}
+    if(i==1&&window._cx){window._cx=false;setTimeout(function(){TTS.speak(u);},80);}else TTS.speak(u);
+  }
+  setTimeout(function(){if(!st&&g0==GEN&&!d)wn("Máy chưa phát được giọng. Hãy mở link bằng Chrome hoặc Safari (không mở trong Zalo), tắt chế độ im lặng và tăng âm lượng.");},3000);
+  nx();
+}
+
+function initV(){
+  try{VW=VW||localStorage.getItem("vW");VM=VM||localStorage.getItem("vM");}catch(e){}
+  var L=vlist();
+  [].forEach.call(document.querySelectorAll(".vp"),function(s){
+    var g=s.dataset.g,c=pick(g);
+    s.innerHTML=L.slice().sort(function(a,b){return qv(b)-qv(a)}).map(function(v){
+      return '<option value="'+(v.voiceURI||v.name)+'">'+(g=="W"?"Nữ: ":"Nam: ")+v.name+'</option>';
+    }).join("");
+    if(c)s.value=c.voiceURI||c.name;
+  });
+}
+function setV(g,n){
+  if(g=="W")VW=n;else VM=n;
+  try{localStorage.setItem(g=="W"?"vW":"vM",n);}catch(e){}
+  initV();
+}
+
+var GEN=0;
+function stop(){
+  GEN++;
+  clearTimeout(loopTimer);
+  loopTimer=null;
+  window._cx=TTS&&(TTS.speaking||TTS.pending);
+  stopF=true;
+  if(TTS)TTS.cancel();
+  [].forEach.call(document.querySelectorAll(".pl"),function(e){e.classList.remove("pl");});
+}
+
+function syncLoop(){
+  [].forEach.call(document.querySelectorAll("button.lp"),function(b){
+    b.classList.toggle("on",loopF);
+    b.textContent=loopF?"🔁 Lặp lại: Bật":"🔁 Lặp lại: Tắt";
+  });
+}
+
+function one(e){
+  stop();stopF=false;
+  e.classList.add("pl");
+  var l=D[e.dataset.k][e.dataset.i];
+  say(l[0],l[1],function(){e.classList.remove("pl");});
+}
+
+// Đọc cả đoạn và tự lặp lại từ đầu nếu đang bật loopF
+function all(k){
+  stop();stopF=false;
+  var els=document.querySelectorAll("#"+k+" .line"),g0=GEN;
+  (function run(){
+    if(stopF||g0!=GEN)return;
+    var i=0;
+    (function nx(){
+      if(stopF||g0!=GEN)return;
+      if(i>=els.length){
+        if(loopF){
+          loopTimer=setTimeout(function(){
+            if(!stopF&&loopF&&g0==GEN){
+              if(els[0])els[0].scrollIntoView({block:"nearest",behavior:"smooth"});
+              run();
+            }
+          },900);
+        }
+        return;
+      }
+      var e=els[i],l=D[k][i];
+      i++;
+      e.classList.add("pl");
+      e.scrollIntoView({block:"nearest",behavior:"smooth"});
+      say(l[0],l[1],function(){
+        e.classList.remove("pl");
+        setTimeout(nx,450);
+      });
+    })();
+  })();
+}
+
+// Xử lý sự kiện click trên các nút điều khiển
+document.addEventListener("click",function(ev){
+  var t=ev.target,e;
+  if((e=t.closest(".line")))return one(e);
+  if(t.dataset.play)return all(t.dataset.play);
+  if(t.hasAttribute("data-stop"))return stop();
+  if(t.hasAttribute("data-loop")){
+    loopF=!loopF;
+    if(!loopF){clearTimeout(loopTimer);loopTimer=null;}
+    syncLoop();
+    return;
+  }
+  if(t.hasAttribute("data-vi"))return document.querySelector(".slide.on").classList.toggle("showvi");
+  if(t.hasAttribute("data-tv")){
+    stop();stopF=false;
+    say("W","Do you mind if I use Meeting Room B?",function(){
+      say("M","Not at all! Go ahead.");
+    });
+  }
+});
+
+// Điều hướng chuyển slide
+function go(n){
+  stop();
+  cur=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,i){s.classList.toggle("on",i==cur);});
+  document.getElementById("pg").textContent=(cur+1)+" / "+S.length;
+  document.getElementById("tm").textContent=S[cur].dataset.t;
+  document.getElementById("m").scrollTop=0;
+  try{location.hash=cur+1;}catch(e){}
+}
+document.getElementById("pv").onclick=function(){go(cur-1);};
+document.getElementById("nx").onclick=function(){go(cur+1);};
+document.addEventListener("keydown",function(e){
+  var tag=e.target&&e.target.tagName;
+  if(tag=="INPUT"||tag=="SELECT"||tag=="TEXTAREA")return;
+  if(e.key=="ArrowRight")go(cur+1);
+  if(e.key=="ArrowLeft")go(cur-1);
+});
+
+// Chèn nút 🔁 Lặp lại và ô chọn tốc độ vào các thanh .bar.spd
+[].forEach.call(document.querySelectorAll(".bar.spd"),function(b){
+  if(b.querySelector("[data-play]")){
+    b.insertAdjacentHTML("beforeend",'<button class="g lp" data-loop>🔁 Lặp lại: Tắt</button>');
+  }
+  b.insertAdjacentHTML("beforeend",'<select class="sp"><option value=".75">Chậm</option><option value=".95" selected>Vừa</option><option value="1.1">Bình thường nhanh</option></select>');
+});
+syncLoop();
+
+if(TTS){TTS.onvoiceschanged=initV;setTimeout(initV,300);}
+initV();
+
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.classList.contains("vp"))setV(t.dataset.g,t.value);
+  if(t.classList.contains("sp")){
+    RATE=+t.value;
+    [].forEach.call(document.querySelectorAll(".sp"),function(x){x.value=t.value;});
+  }
+});
+
+// Hệ thống bài tập tương tác & chấm điểm tự động
+function nz(s){return(s||"").toLowerCase().replace(/[\s.,!?:'’"“”$@\-—]/g,"");}
+function rx(id){
+  var box=document.getElementById(id);
+  if(!box)return;
+  var h="";
+  EX[id].forEach(function(q,i){
+    h+='<div class="q"><span>'+(i+1)+'.</span> '+(q[3]?'<button class="g" data-say="'+id+':'+i+'">▶</button> ':'')+q[0]+' '+(q[2]?'<select data-i="'+i+'"><option value="">–</option>'+q[2].map(function(o){return'<option>'+o+'</option>'}).join("")+'</select>':'<input data-i="'+i+'" autocomplete="off" autocapitalize="off">')+' <b class="r"></b></div>';
+  });
+  h+='<div class="bar"><button data-chk="'+id+'">Kiểm tra</button><button class="g" data-ans="'+id+'">Hiện đáp án</button><button class="g" data-rst="'+id+'">Làm lại</button> <b class="sc"></b></div>';
+  box.innerHTML=h;
+}
+Object.keys(EX).forEach(rx);
+
+document.addEventListener("click",function(ev){
+  var t=ev.target,id;
+  if(t.dataset.say){
+    var p=t.dataset.say.split(":");
+    stop();stopF=false;
+    say("W",EX[p[0]][p[1]][3]);
+    return;
+  }
+  id=t.dataset.chk||t.dataset.ans||t.dataset.rst;
+  if(!id)return;
+  var box=document.getElementById(id),n=0;
+  [].forEach.call(box.querySelectorAll("[data-i]"),function(f){
+    var q=EX[id][f.dataset.i],r=f.parentNode.querySelector(".r");
+    if(t.dataset.rst){f.value="";r.textContent="";return;}
+    if(t.dataset.ans){f.value=q[1][0];r.textContent="";return;}
+    var ok=q[1].some(function(a){return nz(a)==nz(f.value);});
+    if(ok)n++;
+    r.textContent=ok?"✓":"✗";
+    r.className="r "+(ok?"ok":"bad");
+  });
+  box.querySelector(".sc").textContent=t.dataset.chk?"Đúng "+n+"/"+EX[id].length:"";
+});
+
+// Mở slide theo URL hash
+var h=parseInt((location.hash||"").slice(1));
+go(h>0?h-1:0);
+</script>
+</body></html>
